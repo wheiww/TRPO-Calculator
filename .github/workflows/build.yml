@@ -1,0 +1,44 @@
+name: Calculator
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test Calculator.Tests -c Release
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet workload install maui-windows
+      - run: dotnet publish Calculator.UI -c Release -r win-x64 --self-contained true -p:WindowsAppSDKSelfContained=true -o Windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Calculator-Windows
+          path: Windows/
+  mac:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet workload install maui-maccatalyst
+      - run: dotnet build Calculator.UI -c Debug -r maccatalyst-arm64
+      - run: |
+          cd Calculator.UI/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64
+          codesign --force --deep --sign - Calculator.UI.app
+          ditto -c -k --keepParent Calculator.UI.app "$GITHUB_WORKSPACE/Calculator-Mac.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Calculator-Mac
+          path: Calculator-Mac.zip

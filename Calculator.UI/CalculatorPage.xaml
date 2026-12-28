@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:core="clr-namespace:Calculator.Core;assembly=Calculator.Core"
+             x:Class="Calculator.UI.CalculatorPage"
+             x:DataType="core:ICalculatorViewModel" BackgroundColor="#F2F4F7">
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#172537" />
+        </Style>
+        <Style x:Key="Key" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#F9FAFC" />
+            <Setter Property="TextColor" Value="#182537" />
+            <Setter Property="BorderColor" Value="#E1E5EB" />
+            <Setter Property="BorderWidth" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="FontSize" Value="21" />
+            <Setter Property="Padding" Value="2" />
+            <Style.Triggers>
+                <Trigger TargetType="Button" Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.4" />
+                </Trigger>
+                <Trigger TargetType="Button" Property="IsPressed" Value="True">
+                    <Setter Property="Opacity" Value="0.65" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="Digit" TargetType="Button" BasedOn="{StaticResource Key}">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="23" />
+        </Style>
+        <Style x:Key="EqualsKey" TargetType="Button" BasedOn="{StaticResource Key}">
+            <Setter Property="BackgroundColor" Value="#155DA8" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="BorderWidth" Value="0" />
+        </Style>
+        <Style x:Key="Small" TargetType="Button" BasedOn="{StaticResource Key}">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="TextColor" Value="#155DA8" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="MinimumWidthRequest" Value="0" />
+            <Setter Property="MinimumHeightRequest" Value="30" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid Padding="16,12" ColumnDefinitions="*,284" ColumnSpacing="20">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="5">
+            <Label Text="Обычный" FontSize="20" FontAttributes="Bold" />
+            <Label Grid.Row="1" Text="{Binding Expression}" HorizontalTextAlignment="End"
+                   TextColor="#576679" FontSize="16" MinimumHeightRequest="24" />
+            <Label Grid.Row="2" Text="{Binding DisplayText}" HorizontalTextAlignment="End"
+                   VerticalTextAlignment="Center" FontAttributes="Bold" FontSize="{Binding DisplaySize}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding DisplayText}" Value="Error">
+                        <Setter Property="TextColor" Value="#B72E3C" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+            <Grid Grid.Row="3" ColumnDefinitions="*,*,*,*,*">
+                <Button Grid.Column="0" Text="MC" Style="{StaticResource Small}"
+                        Command="{Binding InputCommand}" CommandParameter="MC" />
+                <Button Grid.Column="1" Text="MR" Style="{StaticResource Small}"
+                        Command="{Binding InputCommand}" CommandParameter="MR" />
+                <Button Grid.Column="2" Text="M+" Style="{StaticResource Small}"
+                        Command="{Binding InputCommand}" CommandParameter="M+" />
+                <Button Grid.Column="3" Text="M−" Style="{StaticResource Small}"
+                        Command="{Binding InputCommand}" CommandParameter="M−" />
+                <Button Grid.Column="4" Text="MS" Style="{StaticResource Small}"
+                        Command="{Binding InputCommand}" CommandParameter="MS" />
+            </Grid>
+            <Grid Grid.Row="4" ColumnDefinitions="*,*,*,*" RowDefinitions="*,*,*,*,*,*"
+                  ColumnSpacing="5" RowSpacing="5">
+                <Button Grid.Row="0" Grid.Column="0" Text="%" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="%" />
+                <Button Grid.Row="0" Grid.Column="1" Text="CE" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="CE" />
+                <Button Grid.Row="0" Grid.Column="2" Text="C" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="C" />
+                <Button Grid.Row="0" Grid.Column="3" Text="⌫" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="⌫" />
+                <Button Grid.Row="1" Grid.Column="0" Text="1/x" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="1/x" />
+                <Button Grid.Row="1" Grid.Column="1" Text="x²" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="x²" />
+                <Button Grid.Row="1" Grid.Column="2" Text="√" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="√" />
+                <Button Grid.Row="1" Grid.Column="3" Text="÷" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="÷" />
+                <Button Grid.Row="2" Grid.Column="0" Text="7" Style="{StaticResource Digit}"
+                        Command="{Binding InputCommand}" CommandParameter="7" />
+                <Button Grid.Row="2" Grid.Column="1" Text="8" Style="{StaticResource Digit}"
+                        Command="{Binding InputCommand}" CommandParameter="8" />
+                <Button Grid.Row="2" Grid.Column="2" Text="9" Style="{StaticResource Digit}"
+                        Command="{Binding InputCommand}" CommandParameter="9" />
+                <Button Grid.Row="2" Grid.Column="3" Text="×" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="×" />
+                <Button Grid.Row="3" Grid.Column="0" Text="4" Style="{StaticResource Digit}"
+                        Command="{Binding InputCommand}" CommandParameter="4" />
+                <Button Grid.Row="3" Grid.Column="1" Text="5" Style="{StaticResource Digit}"
+                        Command="{Binding InputCommand}" CommandParameter="5" />
+                <Button Grid.Row="3" Grid.Column="2" Text="6" Style="{StaticResource Digit}"
+                        Command="{Binding InputCommand}" CommandParameter="6" />
+                <Button Grid.Row="3" Grid.Column="3" Text="−" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="−" />
+                <Button Grid.Row="4" Grid.Column="0" Text="1" Style="{StaticResource Digit}"
+                        Command="{Binding InputCommand}" CommandParameter="1" />
+                <Button Grid.Row="4" Grid.Column="1" Text="2" Style="{StaticResource Digit}"
+                        Command="{Binding InputCommand}" CommandParameter="2" />
+                <Button Grid.Row="4" Grid.Column="2" Text="3" Style="{StaticResource Digit}"
+                        Command="{Binding InputCommand}" CommandParameter="3" />
+                <Button Grid.Row="4" Grid.Column="3" Text="+" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="+" />
+                <Button Grid.Row="5" Grid.Column="0" Text="±" Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="±" />
+                <Button Grid.Row="5" Grid.Column="1" Text="0" Style="{StaticResource Digit}"
+                        Command="{Binding InputCommand}" CommandParameter="0" />
+                <Button Grid.Row="5" Grid.Column="2" Text="," Style="{StaticResource Key}"
+                        Command="{Binding InputCommand}" CommandParameter="," />
+                <Button Grid.Row="5" Grid.Column="3" Text="=" Style="{StaticResource EqualsKey}"
+                        Command="{Binding InputCommand}" CommandParameter="=" />
+            </Grid>
+        </Grid>
+        <Grid Grid.Column="1" RowDefinitions="Auto,*,1,Auto,*" RowSpacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="История" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Очистить" Style="{StaticResource Small}"
+                        Command="{Binding ClearHistoryCommand}" />
+            </Grid>
+            <CollectionView Grid.Row="1" ItemsSource="{Binding History}">
+                <CollectionView.EmptyView>
+                    <Label Text="Записей пока нет" TextColor="#657487" Margin="0,12" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="core:HistoryItem">
+                        <Grid Margin="0,3" BackgroundColor="White">
+                            <VerticalStackLayout Padding="12,8" InputTransparent="True">
+                                <Label Text="{Binding Expression}" HorizontalTextAlignment="End"
+                                       TextColor="#576679" FontSize="14" />
+                                <Label Text="{Binding Result}" HorizontalTextAlignment="End"
+                                       FontSize="21" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                            <Button BackgroundColor="Transparent" SemanticProperties.Description="{Binding Result}"
+                                    Command="{Binding RecallHistoryCommand, Source={RelativeSource AncestorType={x:Type core:ICalculatorViewModel}}, x:DataType=core:ICalculatorViewModel}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <BoxView Grid.Row="2" Color="#D8DFE7" />
+            <Label Grid.Row="3" Text="Память" FontSize="18" FontAttributes="Bold" Margin="0,5" />
+            <CollectionView Grid.Row="4" ItemsSource="{Binding Memory}">
+                <CollectionView.EmptyView>
+                    <Label Text="В памяти ничего нет" TextColor="#657487" Margin="0,12" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="core:MemoryItem">
+                        <Grid RowDefinitions="Auto,Auto" Margin="0,3" Padding="6" BackgroundColor="White">
+                            <Label Text="{Binding Text}" HorizontalTextAlignment="End" Margin="6,2"
+                                   FontSize="21" FontAttributes="Bold" />
+                            <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*">
+                                <Button Grid.Column="0" Text="MR" Style="{StaticResource Small}"
+                                        Command="{Binding RecallMemoryCommand, Source={RelativeSource AncestorType={x:Type core:ICalculatorViewModel}}, x:DataType=core:ICalculatorViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Grid.Column="1" Text="M+" Style="{StaticResource Small}"
+                                        Command="{Binding MemoryAddCommand, Source={RelativeSource AncestorType={x:Type core:ICalculatorViewModel}}, x:DataType=core:ICalculatorViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Grid.Column="2" Text="M−" Style="{StaticResource Small}"
+                                        Command="{Binding MemorySubtractCommand, Source={RelativeSource AncestorType={x:Type core:ICalculatorViewModel}}, x:DataType=core:ICalculatorViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Grid.Column="3" Text="MC" Style="{StaticResource Small}"
+                                        Command="{Binding MemoryClearCommand, Source={RelativeSource AncestorType={x:Type core:ICalculatorViewModel}}, x:DataType=core:ICalculatorViewModel}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>
